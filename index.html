@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meey Chat – Prototype Ghim tin nhắn</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+:root{--bg:#EEF0F6;--sf:#fff;--ink:#14181F;--mu:#667085;--bd:#E3E7EF;--pr:#3B6FE6;--tint:#E8EEFC;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0D1322;--sf:#172033;--ink:#EDF1F9;--mu:#A3AEC2;--bd:#2B3852;--pr:#7BA2FF;--tint:#1C2B4D}}
+:root[data-theme=dark]{--bg:#0D1322;--sf:#172033;--ink:#EDF1F9;--mu:#A3AEC2;--bd:#2B3852;--pr:#7BA2FF;--tint:#1C2B4D}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,"Be Vietnam Pro","Segoe UI",Arial,sans-serif}
+.wrap{max-width:940px;margin:0 auto;padding:20px 16px;display:flex;gap:28px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.side{flex:1;min-width:270px;max-width:360px;background:var(--sf);border-radius:20px;padding:20px;box-shadow:0 1px 3px rgba(16,24,40,.08)}
+.side h1{margin:0 0 2px;font-size:19px}.mu{color:var(--mu);font-size:12px}
+.seg{display:flex;background:var(--bg);border-radius:12px;padding:3px;margin:6px 0 12px}.seg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;color:var(--mu);font:600 13px Inter,Arial,sans-serif;cursor:pointer}.seg .on{background:var(--sf);color:var(--pr);box-shadow:0 1px 3px rgba(16,24,40,.12)}
+.lb{font-size:12px;font-weight:600;color:var(--mu)}
+.st{list-style:none;padding:0;margin:10px 0;counter-reset:s}.st li{counter-increment:s;display:flex;gap:10px;margin:9px 0}.st li:before{content:counter(s);flex:none;width:22px;height:22px;border-radius:50%;background:var(--tint);color:var(--pr);font-weight:700;font-size:12px;display:grid;place-items:center}
+.rs{width:100%;min-height:44px;border:1px solid var(--bd);border-radius:12px;background:none;color:var(--ink);font:600 13px Inter,Arial,sans-serif;cursor:pointer}
+.phone{--p:#3B6FE6;--g:#F0F2F7;--t:#14181F;--m:#8A93A5;--l:#E3E7EF;position:relative;width:370px;height:740px;max-width:100%;background:#fff;color:var(--t);border-radius:40px;box-shadow:0 0 0 1px #d9dde7,0 18px 40px rgba(20,30,60,.18);overflow:hidden;display:flex;flex-direction:column}
+.phone svg.i{display:block;flex:none}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 26px 4px;font-weight:600;font-size:13px}
+.hd{display:flex;align-items:center;gap:8px;padding:6px 12px 10px}.hd .t{flex:1;min-width:0}.hd b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hd small{color:var(--m);font-size:12px}
+.cb{width:38px;height:38px;border-radius:50%;border:0;background:#fff;box-shadow:0 1px 5px rgba(20,30,60,.18);display:grid;place-items:center;color:var(--t);cursor:pointer;flex:none}
+.cl{display:flex;margin-right:2px}.cl .av:nth-child(2){margin-left:-12px;box-shadow:0 0 0 2px #fff}
+.av{border-radius:50%;color:#fff;display:grid;place-items:center;font-weight:600;flex:none}
+.pb{margin:0 10px 6px;background:#EEF3FD;border-radius:14px;display:flex;align-items:center;gap:10px;padding:8px 8px 8px 10px}
+.pi{width:30px;height:30px;border-radius:50%;background:#fff;color:var(--p);display:grid;place-items:center;flex:none}
+.pb .tx{flex:1;min-width:0;cursor:pointer;padding-right:6px}.l1{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13px}.l2{font-size:11.5px;color:var(--p)}
+.pl{min-height:34px;padding:0 10px;border:0;border-radius:17px;background:#fff;color:var(--p);font:700 13px Inter,Arial,sans-serif;display:flex;align-items:center;gap:2px;cursor:pointer}
+.ms{flex:1;overflow-y:auto;padding:6px 12px 10px;display:flex;flex-direction:column;gap:10px}
+.r{display:flex;gap:8px;align-items:flex-end}.r.me{justify-content:flex-end}.col{display:flex;flex-direction:column;gap:2px;max-width:76%}.me .col{align-items:flex-end}
+.nm{font-size:12px;font-weight:600}.tm{font-size:10.5px;color:var(--m)}
+.b{padding:9px 13px;border-radius:16px;background:var(--g);cursor:pointer;word-break:break-word;position:relative}.me .b{background:var(--p);color:#fff}
+.b.hl{animation:h 1.8s}@keyframes h{0%,65%{box-shadow:0 0 0 3px #FFD84D}}
+.pn{position:absolute;right:-5px;top:-7px;width:20px;height:20px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 2px #fff}
+.im{width:180px;height:112px;border-radius:12px;background:linear-gradient(160deg,#cfd8ea,#9fb0d3 55%,#7a8fbd);display:grid;place-items:center;color:#fff}
+.vo{display:flex;align-items:center;gap:8px;min-width:150px}.vo .pp2{width:28px;height:28px;border-radius:50%;background:#fff;color:var(--p);display:grid;place-items:center}.wv{display:flex;align-items:center;gap:2px}.wv i{width:3px;border-radius:2px;background:#8A93A5}
+.lk{display:flex;gap:8px;align-items:center;color:#2F5BD0;font-weight:500}
+.sy{align-self:center;background:#EEF3FD;border-radius:16px;padding:6px 12px;font-size:12px;display:flex;gap:6px;align-items:center;max-width:94%}.sy svg{color:var(--p)}.sy a{color:var(--p);font-weight:600;cursor:pointer}
+.cp{display:flex;align-items:center;gap:10px;margin:6px 12px 6px;padding:8px 10px;background:var(--g);border-radius:26px;color:var(--m)}.cp span{flex:1}.sd{width:34px;height:34px;border-radius:50%;background:#B9CCF7;color:#fff;display:grid;place-items:center}
+.hi{width:120px;height:4px;border-radius:2px;background:#14181F;margin:2px auto 8px}
+.ov{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:flex-end}.ov.top{justify-content:flex-start;padding-top:96px}
+.dim{position:absolute;inset:0;background:rgba(15,20,35,.5)}
+.card{position:relative;background:#fff;border-radius:20px;margin:0 10px 8px;overflow:hidden}
+.card h3{margin:0;padding:14px 16px 8px;font-size:15px;display:flex;justify-content:space-between;align-items:center}.card h3 a{color:var(--p);font-weight:600;font-size:13px;cursor:pointer}
+.it{display:flex;gap:10px;align-items:center;padding:10px 16px;cursor:pointer}.it+.it{border-top:1px solid var(--l)}.it .t{flex:1;min-width:0}.it .t div:first-child{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-weight:500}.it .s{font-size:12px;color:var(--m)}
+.th{width:42px;height:36px;border-radius:8px;background:#E8EEFC;color:var(--p);display:grid;place-items:center;flex:none}.th.ph{background:linear-gradient(160deg,#cfd8ea,#7a8fbd);color:#fff}
+.sf{display:flex;justify-content:space-between;padding:6px 10px 8px;border-top:1px solid var(--l)}.sf button{display:flex;align-items:center;gap:6px;min-height:44px;padding:0 10px;border:0;background:none;color:var(--p);font:600 14px Inter,Arial,sans-serif;cursor:pointer}
+.rx{display:flex;justify-content:space-around;padding:10px;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;padding:12px 6px}.g{display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0;border:0;background:none;color:var(--t);font:11.5px Inter,Arial,sans-serif;cursor:pointer;min-height:64px}
+.gi{width:42px;height:42px;border-radius:50%;background:var(--g);display:grid;place-items:center}.g.pp .gi{background:var(--p);color:#fff}.g.pp{color:var(--p);font-weight:700}.g.dl .gi{color:#E5484D}
+.full{position:absolute;inset:0;z-index:12;background:#fff;display:flex;flex-direction:column;overflow-y:auto;padding-top:34px}
+.eh{display:flex;align-items:center;gap:10px;padding:6px 12px}.eh b{flex:1;text-align:center;font-size:16px;margin-right:38px}
+.ed{padding:0 18px 8px;text-align:center;color:var(--m);font-size:13px}
+.er{display:flex;align-items:center;gap:10px;margin:6px 14px;padding:10px;background:var(--g);border-radius:14px}.er .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500}.er[draggable=true]{cursor:grab}
+.gr{color:var(--m)}.ud{display:flex;flex-direction:column}.ud button{border:0;background:none;color:var(--m);padding:0;height:16px;cursor:pointer;display:grid;place-items:center}
+.mn{width:30px;height:30px;border-radius:50%;border:0;background:#fff;color:#E5484D;display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 0 0 1px #F3C4C6}
+.done{margin:auto 16px 18px;min-height:50px;border-radius:26px;border:0;background:var(--p);color:#fff;font:700 15px Inter,Arial,sans-serif;cursor:pointer}
+.tab{margin:6px 16px 0;padding:8px 0;font-weight:600;color:var(--p);border-bottom:3px solid var(--p);width:max-content}
+.cd{margin:10px 14px 0;background:var(--g);border-radius:16px;padding:12px 12px 12px 14px;position:relative}.hr{display:flex;gap:10px;align-items:center}.hr .t{flex:1;min-width:0}.hr .t small{color:var(--m);display:flex;gap:4px;align-items:center}
+.q{margin-top:10px;background:#fff;border-radius:10px;padding:8px 12px;border-left:3px solid var(--p)}.q .c{white-space:pre-wrap;margin-top:2px}.q .c.cl{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.q a{color:var(--p);font-weight:600;cursor:pointer}
+.dm{position:absolute;right:12px;top:44px;background:#fff;border-radius:12px;box-shadow:0 6px 20px rgba(20,30,60,.22);z-index:3;overflow:hidden}.dm div{padding:12px 16px;cursor:pointer;min-height:44px;white-space:nowrap}.dm div+div{border-top:1px solid var(--l)}
+.pu{position:absolute;inset:0;z-index:20;display:grid;place-items:center;background:rgba(15,20,35,.5)}.pu>div{background:#fff;border-radius:22px;width:86%;padding:20px 18px 18px;text-align:left}
+.pu .ci{width:40px;height:40px;border-radius:50%;background:#E8EEFC;color:var(--p);display:grid;place-items:center;margin-bottom:10px}.pu h4{margin:0 0 4px;font-size:16px}.pu p{margin:0;color:var(--m);font-size:13px}
+.pu .bs{display:flex;gap:10px;margin-top:16px}.pu .bs button{flex:1;min-height:44px;border-radius:22px;font:700 14px Inter,Arial,sans-serif;cursor:pointer;border:1px solid var(--l);background:#fff;color:var(--t)}.pu .bs .ok{background:#DCE7FC;border-color:#DCE7FC;color:var(--p)}
+.ts{position:absolute;z-index:30;left:50%;bottom:96px;transform:translateX(-50%);background:rgba(30,34,45,.92);color:#fff;border-radius:22px;padding:10px 16px;font-size:13.5px;display:flex;gap:8px;align-items:center;white-space:nowrap}.ts svg{color:#5BD08A}
+.em{color:var(--m);text-align:center;padding:36px 20px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="side">
+<h1>Prototype: Ghim tin nhắn</h1>
+<div class="mu">Meey Chat · Sprint 6 · Dữ liệu minh họa</div>
+<div style="margin-top:14px" class="lb">Loại chat</div><div class="seg" id="c1"></div>
+<div class="lb">Vai trò của bạn (chỉ chat nhóm)</div><div class="seg" id="c2"></div>
+<div class="lb">Cách thử</div>
+<ol class="st">
+<li><span>Nhấn vào một tin nhắn (mô phỏng ấn giữ), chọn <b>Ghim</b> trong Menu tin nhắn.</span></li>
+<li><span>Xem toast, thông báo trong đoạn chat và thanh ghim phía trên.</span></li>
+<li><span>Bấm nút bên phải thanh ghim để mở <b>Danh sách ghim</b>, rồi <b>Chỉnh sửa</b> để kéo thả hoặc bỏ ghim.</span></li>
+<li><span>Cách bỏ ghim khác: nhấn vào tin đang ghim, chọn <b>Bỏ ghim</b>.</span></li>
+<li><span>Nhóm: mở <b>Bảng tin nhóm</b>. Ghim đủ 3 tin rồi ghim thêm để xem tin cũ chuyển vào Bảng tin (chat 1:1 sẽ hỏi thay thế).</span></li>
+<li><span>Đổi sang <b>Thành viên</b> để thấy tin do người khác ghim không có nút bỏ ghim.</span></li>
+</ol>
+<button class="rs" onclick="start()">Đặt lại dữ liệu mẫu</button>
+</div>
+<div class="phone" id="ph">
+<div class="sb"><span>9:41</span><svg width="64" height="12" viewBox="0 0 64 12" fill="#14181F"><rect x="0" y="7" width="3" height="5" rx="1"/><rect x="5" y="5" width="3" height="7" rx="1"/><rect x="10" y="2.5" width="3" height="9.5" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><path d="M26 4a9 9 0 0 1 12 0l-1.4 1.6a6.5 6.5 0 0 0-9.2 0zM29 7a5 5 0 0 1 6 0L32 10z"/><rect x="44" y="1" width="18" height="10" rx="3" fill="none" stroke="#14181F"/><rect x="46" y="3" width="12" height="6" rx="1.5"/></svg></div>
+<div class="hd"><button class="cb" aria-label="Quay lại" id="bk"></button><div class="cl" id="cl"></div><div class="t"><b id="tt"></b><small id="ss"></small></div><button class="cb" id="ph1"></button><button class="cb" id="vd"></button><button class="cb" id="mr"></button></div>
+<div id="pb"></div><div class="ms" id="ms"></div>
+<div class="cp"><span id="cm1"></span><span>Tin nhắn</span><i id="cm2"></i><i id="cm3"></i><i id="cm4"></i><div class="sd" id="sd"></div></div>
+<div class="hi"></div><div id="ov"></div><div id="ts"></div>
+</div>
+</div>
+<script>
+const P={back:'<path d="M15 5l-7 7 7 7"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>',video:'<rect x="3" y="6" width="12" height="12" rx="3"/><path d="M15 10l6-3v10l-6-3"/>',more:'<circle cx="12" cy="5" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="12" cy="19" r="1.3"/>',pin:'<path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v6"/>',pinoff:'<path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 15v6M4 4l16 16"/>',cd:'<path d="M6 9l6 6 6-6"/>',cu:'<path d="M6 15l6-6 6 6"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',minus:'<path d="M6 12h12"/>',grip:'<circle cx="9" cy="6" r="1.3"/><circle cx="15" cy="6" r="1.3"/><circle cx="9" cy="12" r="1.3"/><circle cx="15" cy="12" r="1.3"/><circle cx="9" cy="18" r="1.3"/><circle cx="15" cy="18" r="1.3"/>',edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',smile:'<circle cx="12" cy="12" r="9"/><path d="M8 14a5 5 0 0 0 8 0M9 9.5h.01M15 9.5h.01"/>',plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',img:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/>',send:'<path d="M4 12l16-8-6 16-3-7z"/>',reply:'<path d="M9 7L4 12l5 5"/><path d="M4 12h9a6 6 0 0 1 6 6"/>',fwd:'<path d="M15 7l5 5-5 5"/><path d="M20 12h-9a6 6 0 0 0-6 6"/>',copy:'<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',chk:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12l3 3 5-6"/>',info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',play:'<path d="M9 6l9 6-9 6z" fill="currentColor"/>',file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',link:'<path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/>',ok:'<path d="M5 12l5 5 9-10"/>'};
+const I=(n,s=20)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ME='Bạn',BASE=new Date(2026,10,26),COL={'Khánh Huyền':'#8B5CF6','Mai Loan':'#14B8A6','Lại Linh Linh':'#E0568A','Thu Phương':'#3B82F6'};
+const LONG='alter table nhan_vien drop constraint FK_nhan_vien_chucvu;\nalter table nhan_vien add constraint FK_nhan_vien_chucvu foreign key (chucvu_id) references chuc_vu(id) on delete set null;\nalter table nhan_vien add column ghi_chu text;';
+let S,ROLE='lead',MODE='g',TO,DG=0;
+const av=(n,s=30)=>`<span class="av" style="width:${s}px;height:${s}px;font-size:${Math.round(s*.42)}px;background:${COL[n]||'#3B6FE6'}">${esc(n[0])}</span>`;
+const tr=(t,n=30)=>t.length>n?t.slice(0,n)+'...':t;
+const M=id=>S.msgs.find(x=>x.id===id),G=()=>S.mode==='g';
+const pv=m=>m.k==='text'?m.x.split('\n')[0]:m.k==='img'?'[Hình ảnh]':m.k==='voice'?'[Tin nhắn thoại] 00:12':m.k==='link'?'[Link] '+m.x:'[File] '+m.x;
+const ds=m=>m.k==='text'?`tin nhắn “${tr(m.x.split('\n')[0])}”`:m.k==='img'?'1 tin nhắn hình ảnh':m.k==='voice'?'1 tin nhắn thoại':m.k==='link'?'1 tin nhắn liên kết':'1 tin nhắn file '+m.x;
+const owner=m=>m.f===ME?'bạn':m.f;
+const th=m=>m.k==='img'?'<div class="th ph">'+I('img',18)+'</div>':m.k==='link'?'<div class="th">'+I('link',18)+'</div>':m.k==='file'?'<div class="th">'+I('file',18)+'</div>':'';
+const canUn=p=>!G()||ROLE==='lead'||p.by===ME;
+function rC(){
+ $('#c1').innerHTML=[['g','Chat nhóm'],['p','Chat 1:1']].map(x=>`<button class="${MODE===x[0]?'on':''}" onclick="MODE='${x[0]}';start()">${x[1]}</button>`).join('');
+ $('#c2').innerHTML=[['lead','Trưởng nhóm'],['mem','Thành viên']].map(x=>`<button class="${ROLE===x[0]?'on':''}" ${MODE==='p'?'disabled style="opacity:.4"':''} onclick="ROLE='${x[0]}';rC();rAll()">${x[1]}</button>`).join('');
+}
+function start(){
+ const g=MODE==='g',o='Lại Linh Linh';
+ S={mode:MODE,draft:[],exp:{},sheet:false,menu:null,popup:null,scr:null,cm:null,
+ msgs:g?[{id:'m1',f:'Khánh Huyền',k:'text',x:'Tao báo Quỳnh nhắn vào trong nhóm xem lịch để lùi hơn 1 tuần ít',t:'11:20'},{id:'m2',f:'Mai Loan',k:'text',x:LONG,t:'11:24'},{id:'m3',f:'Lại Linh Linh',k:'text',x:'@Mai Loan ơi thầy bảo nhắn tin lịch trùng',t:'11:26'},{id:'m4',f:ME,k:'text',x:'Thì mình có ca 3 ngày 18/12',t:'11:27'},{id:'m5',f:'Mai Loan',k:'link',x:'drive.google.com/drive/folders/1bu0ssJ5zR7Z3i8y',t:'11:28'},{id:'m6',f:'Thu Phương',k:'img',t:'11:29'},{id:'m7',f:'Mai Loan',k:'voice',t:'11:30'},{id:'m8',f:ME,k:'text',x:'Oks, để mình xem lại',t:'11:30'}]
+ :[{id:'m1',f:o,k:'text',x:'Oke',t:'21:11'},{id:'m2',f:o,k:'text',x:'Đoạn này khéo cô bt',t:'21:17'},{id:'m3',f:o,k:'img',t:'21:17'},{id:'m4',f:ME,k:'text',x:'Chưa',t:'21:17'},{id:'m5',f:o,k:'voice',t:'21:18'},{id:'m6',f:ME,k:'text',x:'Cô đòi thì chị làm',t:'21:18'}],
+ pins:g?[{id:'m5',by:'Mai Loan'},{id:'m2',by:'Mai Loan'}]:[{id:'m2',by:o}],
+ hist:g?[{id:'m5',by:'Mai Loan',ago:3},{id:'m2',by:'Mai Loan',ago:26},{id:'m1',by:'Khánh Huyền',ago:56}]:[]};
+ $('#tt').textContent=g?'Nhóm 10_QLDACNTT':o;$('#ss').textContent=g?'5 thành viên':'Vừa truy cập';
+ $('#cl').innerHTML=g?av('Mai Loan',36)+av('Thu Phương',36):av(o,38);
+ $('#bk').innerHTML=I('back');$('#ph1').innerHTML=I('phone',18);$('#vd').innerHTML=I('video',18);$('#mr').innerHTML=I('more',18);
+ $('#cm1').innerHTML=I('smile',22);$('#cm2').innerHTML=I('plus',22);$('#cm3').innerHTML=I('mic',22);$('#cm4').innerHTML=I('img',22);$('#sd').innerHTML=I('send',18);
+ rC();rAll(true);
+}
+function toast(t){$('#ts').innerHTML=`<div class="ts">${I('ok',16)}${esc(t)}</div>`;clearTimeout(TO);TO=setTimeout(()=>$('#ts').innerHTML='',2000)}
+function rAll(b){rP();rM(b);rO()}
+function rP(){
+ const p=S.pins[0];if(!p){$('#pb').innerHTML='';return}
+ const m=M(p.id),n=S.pins.length;
+ $('#pb').innerHTML=`<div class="pb"><div class="pi">${I('pin',16)}</div><div class="tx" onclick="go('${m.id}')"><div class="l1">${esc(pv(m))}</div><div class="l2">Tin nhắn của ${esc(owner(m))}</div></div><button class="pl" onclick="sh(true)" aria-label="Danh sách ghim">${n>1?'+'+(n-1):''}${I('cd',16)}</button></div>`;
+}
+function bc(m){
+ if(m.k==='text')return esc(m.x).replace(/\n/g,'<br>');
+ if(m.k==='img')return `<div class="im">${I('img',30)}</div>`;
+ if(m.k==='voice')return `<div class="vo"><span class="pp2">${I('play',14)}</span><span class="wv">${[6,12,8,15,9,5,12,7,14,6,10,5].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><span>00:12</span></div>`;
+ if(m.k==='link')return `<div class="lk">${I('link',16)}<span>${esc(m.x)}</span></div>`;
+ return `<div class="lk">${I('file',16)}<span>${esc(m.x)}</span></div>`;
+}
+function rM(b){
+ const el=$('#ms'),st=el.scrollTop;
+ el.innerHTML=S.msgs.map(m=>{
+  if(m.t==='sy')return `<div class="sy">${I('pin',14)}<span>${esc(m.txt)}</span>${m.ref?`<a onclick="go('${m.ref}')">Xem</a>`:''}</div>`;
+  const me=m.f===ME,pd=S.pins.some(p=>p.id===m.id);
+  return `<div class="r ${me?'me':''}">${me?'':av(m.f,30)}<div class="col">${G()&&!me?`<div class="nm" style="color:${COL[m.f]||'#3B6FE6'}">${esc(m.f)}</div>`:''}<div class="b" id="b${m.id}" onclick="om('${m.id}')">${bc(m)}${pd?`<span class="pn">${I('pin',11)}</span>`:''}</div><div class="tm">${m.t}</div></div></div>`}).join('');
+ el.scrollTop=b?el.scrollHeight:st;
+}
+function go(id){S.sheet=false;S.scr=null;S.cm=null;rAll();setTimeout(()=>{const e=$('#b'+id);if(e){e.scrollIntoView({block:'center',behavior:'smooth'});e.classList.add('hl');setTimeout(()=>e.classList.remove('hl'),1800)}},60)}
+function om(id){S.menu=id;rO()}
+function sh(v){S.sheet=v;rO()}
+function sys(by,m,un){S.msgs.push({t:'sy',id:'s'+S.msgs.length,txt:`${by} đã ${un?'bỏ ghim':'ghim'} ${ds(m)}.`,ref:un?null:m.id})}
+function pin(id,force){
+ if(S.pins.some(p=>p.id===id))return;
+ if(S.pins.length>=3){if(G())S.pins.pop();else if(!force){S.popup={k:'rp',id};rO();return}else S.pins.pop()}
+ S.pins.unshift({id,by:ME});S.hist=S.hist.filter(h=>h.id!==id);S.hist.unshift({id,by:ME,ago:0});
+ sys(ME,M(id),false);S.menu=null;S.popup=null;toast('Bạn đã ghim thành công');rAll(true);
+}
+function unpin(id){
+ const i=S.pins.findIndex(p=>p.id===id);if(i<0)return;
+ S.pins.splice(i,1);S.draft=S.draft.filter(x=>x!==id);sys(ME,M(id),true);S.menu=null;S.popup=null;S.cm=null;toast('Bạn đã bỏ ghim thành công');rAll(true);
+}
+function dead(){S.menu=null;rO();toast('Ngoài phạm vi prototype')}
+function mv(i,d){const a=S.draft,j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];rO()}
+function dp(i){const a=S.draft,[x]=a.splice(DG,1);a.splice(i,0,x);rO()}
+function fin(){const o=S.draft;S.pins.sort((a,b)=>o.indexOf(a.id)-o.indexOf(b.id));S.scr=null;S.sheet=false;rP();rO();toast('Đã lưu thứ tự ghim')}
+function when(a){if(a===0)return 'Vừa xong';if(a<30)return a+' ngày trước';const d=new Date(BASE-a*864e5);return String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+d.getFullYear()}
+function rO(){
+ let h='',top='';
+ if(S.menu){
+  const m=M(S.menu),p=S.pins.find(x=>x.id===m.id),gb=(ic,l,fn,c='')=>`<button class="g ${c}" onclick="${fn}"><span class="gi">${I(ic,20)}</span>${l}</button>`;
+  h+=`<div class="ov"><div class="dim" onclick="om(null)"></div><div class="r ${m.f===ME?'me':''}" style="position:relative;padding:0 16px 8px"><div class="b" style="cursor:default;max-width:80%">${esc(tr(pv(m),60))}</div></div><div class="card"><div class="rx">❤️👍😆😮😢😡</div></div><div class="card"><div class="grid">
+  ${gb('reply','Trả lời','dead()')+gb('fwd','Chuyển tiếp','dead()')+gb('copy','Sao chép','dead()')}
+  ${p?(canUn(p)?gb('pinoff','Bỏ ghim',`S.popup={k:'un',id:'${m.id}'};rO()`,'pp'):''):gb('pin','Ghim',`pin('${m.id}')`,'pp')}
+  ${gb('clock','Nhắc hẹn','dead()')+gb('chk','Chọn nhiều','dead()')+gb('info','Chi tiết','dead()')+gb('trash','Xóa','dead()','dl')}</div></div></div>`;
+ }
+ if(S.sheet&&!S.scr){
+  h+=`<div class="ov top"><div class="dim" onclick="sh(false)"></div><div class="card"><h3>Danh sách ghim ${G()?`<a onclick="S.scr='bd';S.sheet=false;rO()">Xem bảng tin nhóm</a>`:''}</h3>
+  ${S.pins.map(p=>{const m=M(p.id);return `<div class="it" onclick="go('${m.id}')"><div class="pi" style="background:#E8EEFC">${I('pin',16)}</div><div class="t"><div>${esc(pv(m))}</div><div class="s">Tin nhắn của ${esc(owner(m))}</div></div>${th(m)}</div>`}).join('')}
+  <div class="sf"><button onclick="S.draft=S.pins.map(p=>p.id);S.scr='ed';rO()">${I('edit',18)}Chỉnh sửa</button><button onclick="sh(false)">Thu gọn${I('cu',18)}</button></div></div></div>`;
+ }
+ if(S.scr==='ed'){
+  h+=`<div class="full"><div class="eh"><button class="cb" onclick="S.scr=null;S.sheet=true;rO()" aria-label="Đóng">${I('back')}</button><b>Chỉnh sửa danh sách ghim</b></div><div class="ed">Kéo thả để sắp xếp thứ tự ghim.${G()?' Khi bỏ ghim, thông tin vẫn lưu trong bảng tin nhóm.':''}</div>
+  ${S.draft.length?S.draft.map((id,i)=>{const m=M(id),p=S.pins.find(x=>x.id===id);return `<div class="er" draggable="true" ondragstart="DG=${i}" ondragover="event.preventDefault()" ondrop="dp(${i})"><span class="gr">${I('grip',20)}</span><div class="ud"><button onclick="mv(${i},-1)" aria-label="Lên">${I('cu',14)}</button><button onclick="mv(${i},1)" aria-label="Xuống">${I('cd',14)}</button></div><div class="t">${esc(pv(m))}</div>${th(m)}${canUn(p)?`<button class="mn" onclick="S.popup={k:'un',id:'${id}'};rO()" aria-label="Bỏ ghim">${I('minus',16)}</button>`:'<span style="width:30px"></span>'}</div>`}).join(''):'<div class="em">Chưa có tin nhắn nào được ghim</div>'}
+  <button class="done" onclick="fin()">XONG</button></div>`;
+ }
+ if(S.scr==='bd'){
+  const L=[...S.hist].sort((a,b)=>a.ago-b.ago);
+  h+=`<div class="full"><div class="eh"><button class="cb" onclick="S.scr=null;S.sheet=true;rO()" aria-label="Quay lại">${I('back')}</button><b>Bảng tin nhóm</b></div><div class="tab">Tin nhắn đã ghim</div>
+  ${L.length?L.map(e=>{const m=M(e.id),p=S.pins.find(x=>x.id===e.id),lg=m.k==='text'&&m.x.length>90,ex=S.exp[e.id];
+   return `<div class="cd"><div class="hr">${av(e.by,34)}<div class="t"><b style="color:${COL[e.by]||'#3B6FE6'}">${esc(e.by===ME?'Bạn':e.by)}</b> ghim một tin nhắn<small>${when(e.ago)}${p?` · ${I('pin',12)}`:''}</small></div><button class="cb" style="width:32px;height:32px;box-shadow:none;background:none" onclick="S.cm=S.cm==='${e.id}'?null:'${e.id}';rO()" aria-label="Menu">${I('more',18)}</button></div>
+   ${S.cm===e.id?`<div class="dm"><div onclick="go('${e.id}')">Xem tin nhắn gốc</div>${p?(canUn(p)?`<div onclick="S.popup={k:'un',id:'${e.id}'};rO()">Bỏ ghim</div>`:''):`<div onclick="S.cm=null;S.scr=null;pin('${e.id}');S.scr='bd';rO()">Ghim lại</div>`}</div>`:''}
+   <div class="q"><b style="color:${COL[m.f]||'#3B6FE6'};font-size:12px">${esc(m.f===ME?'Bạn':m.f)}</b><div class="c ${lg&&!ex?'cl':''}">${m.k==='text'?esc(m.x):esc(pv(m))}</div>${lg&&!ex?`<a onclick="S.exp['${e.id}']=1;rO()">...Xem thêm</a>`:''}</div></div>`}).join(''):'<div class="em">Chưa có tin nhắn nào được ghim</div>'}<div style="height:16px"></div></div>`;
+ }
+ if(S.popup){
+  const m=M(S.popup.id),un=S.popup.k==='un',o=S.pins[S.pins.length-1]&&M(S.pins[S.pins.length-1].id);
+  h+=`<div class="pu"><div><div class="ci">${I(un?'pinoff':'pin',20)}</div><h4>${un?'Bỏ ghim tin nhắn':'Danh sách ghim đã đủ 3 tin'}</h4><p>${un?`Bạn có chắc muốn bỏ ghim tin nhắn này khỏi danh sách trên đầu?`:`Ghim tin này sẽ bỏ ghim tin cũ nhất “${esc(tr(pv(o),30))}”. Bạn có muốn tiếp tục?`}</p><div class="bs"><button onclick="S.popup=null;rO()">Hủy</button><button class="ok" onclick="${un?`unpin('${m.id}')`:`pin('${m.id}',1)`}">${un?'Bỏ ghim':'Ghim'}</button></div></div></div>`;
+ }
+ $('#ov').innerHTML=h;
+}
+start();
+</script>
+</body>
+</html>
